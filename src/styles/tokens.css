@@ -1,0 +1,134 @@
+/**
+ * AutoVerse Design Tokens
+ * Visual direction: Cinematic automotive luxury meets precision dark SaaS telemetry.
+ * Inspired by dark automotive showrooms and clean technical comparison layouts.
+ */
+
+:root {
+  /* -------------------------------------------------------------------------
+     Color System — Surfaces (Deep Black & Obsidian Charcoal)
+     ------------------------------------------------------------------------- */
+  --av-bg-void: #06070a;
+  --av-bg-primary: #090b10;
+  --av-bg-charcoal: #0e1118;
+  --av-bg-elevated: #141822;
+  --av-bg-surface-hover: #1a202e;
+  --av-bg-glass: rgba(11, 13, 20, 0.72);
+  --av-bg-glass-strong: rgba(9, 11, 16, 0.88);
+
+  /* -------------------------------------------------------------------------
+     Color System — Typography & Foregrounds
+     ------------------------------------------------------------------------- */
+  --av-text-primary: #f4f6fb;
+  --av-text-secondary: #a1abbe;
+  --av-text-muted: #697489;
+  --av-text-inverse: #06070a;
+
+  /* -------------------------------------------------------------------------
+     Color System — Brand Accents (Electric Blue & Violet)
+     ------------------------------------------------------------------------- */
+  --av-accent-blue: #2563eb;
+  --av-accent-blue-bright: #3b82f6;
+  --av-accent-blue-soft: rgba(37, 99, 235, 0.14);
+  --av-accent-violet: #7c3aed;
+  --av-accent-violet-bright: #8b5cf6;
+  --av-accent-violet-soft: rgba(124, 58, 237, 0.14);
+  --av-accent-ice: #93c5fd;
+
+  /* -------------------------------------------------------------------------
+     Color System — Semantic Status
+     ------------------------------------------------------------------------- */
+  --av-status-success: #10b981;
+  --av-status-warning: #f59e0b;
+  --av-status-danger: #ef4444;
+  --av-status-info: #38bdf8;
+
+  /* -------------------------------------------------------------------------
+     Subtle Gradients (Used selectively for depth, never noisy)
+     ------------------------------------------------------------------------- */
+  --av-gradient-ambient: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    rgba(37, 99, 235, 0.12),
+    rgba(124, 58, 237, 0.05) 45%,
+    transparent 75%
+  );
+  --av-gradient-accent: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  --av-gradient-surface: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.005) 100%
+  );
+
+  /* -------------------------------------------------------------------------
+     Borders & Hairlines
+     ------------------------------------------------------------------------- */
+  --av-border-subtle: rgba(255, 255, 255, 0.07);
+  --av-border-default: rgba(255, 255, 255, 0.12);
+  --av-border-strong: rgba(255, 255, 255, 0.22);
+  --av-border-accent: rgba(59, 130, 246, 0.4);
+
+  /* -------------------------------------------------------------------------
+     Typography
+     ------------------------------------------------------------------------- */
+  --av-font-display: 'Sora', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --av-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --av-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --av-text-xs: 0.75rem;      /* 12px */
+  --av-text-sm: 0.875rem;     /* 14px */
+  --av-text-base: 1rem;       /* 16px */
+  --av-text-lg: 1.125rem;     /* 18px */
+  --av-text-xl: 1.25rem;      /* 20px */
+  --av-text-2xl: 1.5rem;      /* 24px */
+  --av-text-3xl: 2rem;        /* 32px */
+  --av-text-4xl: 2.75rem;     /* 44px */
+  --av-text-hero: clamp(2.5rem, 5vw, 4.25rem);
+
+  --av-tracking-tight: -0.03em;
+  --av-tracking-normal: -0.01em;
+  --av-tracking-wide: 0.08em;
+
+  /* -------------------------------------------------------------------------
+     Spacing & Layout Scale (4px base unit)
+     ------------------------------------------------------------------------- */
+  --av-space-1: 0.25rem;   /* 4px */
+  --av-space-2: 0.5rem;    /* 8px */
+  --av-space-3: 0.75rem;   /* 12px */
+  --av-space-4: 1rem;      /* 16px */
+  --av-space-6: 1.5rem;    /* 24px */
+  --av-space-8: 2rem;      /* 32px */
+  --av-space-12: 3rem;     /* 48px */
+  --av-space-16: 4rem;     /* 64px */
+  --av-space-24: 6rem;     /* 96px */
+
+  --av-container-max: 1440px;
+  --av-gutter-inline: clamp(1.25rem, 4vw, 3rem);
+  --av-section-rhythm: clamp(4.5rem, 8vw, 7.5rem);
+  --av-navbar-height: 4.5rem;
+
+  /* -------------------------------------------------------------------------
+     Radii (Crisp architectural automotive geometry)
+     ------------------------------------------------------------------------- */
+  --av-radius-xs: 2px;
+  --av-radius-sm: 4px;
+  --av-radius-md: 6px;
+  --av-radius-lg: 10px;
+  --av-radius-pill: 9999px;
+
+  /* -------------------------------------------------------------------------
+     Shadows & Depth
+     ------------------------------------------------------------------------- */
+  --av-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --av-shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  --av-shadow-lg: 0 24px 56px -16px rgba(0, 0, 0, 0.8);
+  --av-shadow-accent: 0 8px 28px -8px rgba(37, 99, 235, 0.35);
+
+  /* -------------------------------------------------------------------------
+     Transitions & Motion
+     ------------------------------------------------------------------------- */
+  --av-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --av-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --av-duration-fast: 150ms;
+  --av-duration-base: 240ms;
+  --av-duration-slow: 420ms;
+}

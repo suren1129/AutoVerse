@@ -1,0 +1,67 @@
+AUTOVERSE — STARTUP REQUIREMENTS & COMMANDS
+===========================================
+
+1. SYSTEM PREREQUISITES
+-----------------------
+- Node.js (v18+ / v20+ or v24+ LTS) & npm
+- Supabase project with migrations 001–009 applied and Custom SMTP + Auth Redirect URLs configured
+
+2. ENVIRONMENT FILES (KEEP SECRETS PRIVATE — NEVER COMMIT)
+----------------------------------------------------------
+A. Frontend: d:\Autoverse\.env.local  (template: .env.example)
+   - VITE_SUPABASE_URL          (Required: your Supabase project URL)
+   - VITE_SUPABASE_ANON_KEY     (Required: your Supabase public anon/publishable key)
+   - VITE_API_BASE_URL          (Optional in local dev; Vite proxies /api to port 5001)
+   - VITE_SITE_URL              (Optional: production domain for canonical URLs & sitemap)
+
+B. Backend:  d:\Autoverse\server\.env  (template: server/.env.example)
+   - PORT                       (Default: 5001)
+   - SUPABASE_URL               (Required for live DB catalog grounding)
+   - SUPABASE_SERVICE_ROLE_KEY  (Required for server DB catalog & seeding — server-only)
+   - AI_PROVIDER                (Default: nvidia)
+   - NVIDIA_API_KEY             (Required for live AI Advisor; runs in demo fallback if blank)
+   - NVIDIA_BASE_URL            (Default: https://integrate.api.nvidia.com/v1)
+   - NVIDIA_MODEL               (Required alongside NVIDIA_API_KEY — exact NVIDIA model ID)
+   - CLIENT_ORIGIN              (Default: http://localhost:5173,http://localhost:5174)
+   - REQUEST_TIMEOUT_MS         (Default: 20000)
+   - RATE_LIMIT_WINDOW_MS       (Default: 60000)
+   - RATE_LIMIT_MAX_REQUESTS    (Default: 25)
+
+3. FIRST-TIME SETUP (IF FRESH CLONE / NEW MACHINE)
+--------------------------------------------------
+# Install frontend & seed dependencies:
+cd d:\Autoverse
+npm install
+
+# Install backend API dependencies:
+cd d:\Autoverse\server
+npm install
+
+# Validate & seed cars/bikes into Supabase (if DB is empty or after adding models):
+cd d:\Autoverse
+npm run seed:validate
+npm run seed:vehicles
+
+4. START THE APPLICATION (OPEN TWO TERMINALS)
+---------------------------------------------
+# Terminal 1 — Start Express Backend API (http://localhost:5001):
+cd d:\Autoverse\server
+npm run dev
+
+# Terminal 2 — Start React + Vite Frontend (http://localhost:5173):
+cd d:\Autoverse
+npm run dev
+
+5. USEFUL QUALITY & MAINTENANCE COMMANDS
+----------------------------------------
+cd d:\Autoverse
+npm run lint              # Run ESLint check
+npm run build             # Production Vite build -> dist/
+npm run preview           # Preview production dist/ build locally
+npm run generate:sitemap  # Regenerate public/sitemap.xml
+
+cd d:\Autoverse\server
+npm test                  # Run backend API & security tests
+
+For mobile testing
+npm run dev -- --host 0.0.0.0

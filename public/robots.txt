@@ -1,0 +1,16 @@
+# AutoVerse robots.txt
+# Note: Replace YOUR_VERCEL_DOMAIN.vercel.app in Sitemap once your Vercel production domain is assigned.
+
+User-agent: *
+Allow: /
+Disallow: /profile
+Disallow: /wishlist
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /unsubscribe
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://YOUR_VERCEL_DOMAIN.vercel.app/sitemap.xml
